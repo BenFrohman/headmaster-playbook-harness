@@ -1,0 +1,18 @@
+{
+  "name": "headmaster-playbook-harness",
+  "version": "1.0.0",
+  "description": "Headmaster four-layer playbook conveyor: eight standardized agent playbooks (creative film pipeline, token-budget autopilot, prototype-to-shipped repo, truth-gate verification, X carousel publisher, X draft queue, relational invariants, Dual-Sieve verifier) run through one harness with a $0.00 default spend gate, mock-render preview-to-commit switching, independent QA gates, and deterministic SHA-256 receipts.",
+  "author": {
+    "name": "Benjamin Stanley Frohman",
+    "url": "https://github.com/BenFrohman"
+  },
+  "homepage": "https://github.com/BenFrohman/headmaster-playbook-harness",
+  "repository": "https://github.com/BenFrohman/headmaster-playbook-harness",
+  "license": "MIT",
+  "keywords": [
+    "headmaster",
+    "headmaster playbook",
+    "headmaster harness",
+    "headmaster conveyor"
+  ]
+}
