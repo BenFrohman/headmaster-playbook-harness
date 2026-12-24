@@ -397,5 +397,85 @@ class HygieneTests(unittest.TestCase):
                 self.assertTrue(mods <= set(stdlib), f"{script.name}: {mods - set(stdlib)}")
 
 
+
+class CharacterLockTests(TmpCase):
+    QA = ROOT / "playbooks/01-creative-film/qa_gate.py"
+    EX = ROOT / "playbooks/01-creative-film/templates/character_pack/example_project"
+
+    def project(self) -> Path:
+        dst = self.tmp / "project"
+        shutil.copytree(self.EX, dst)
+        return dst
+
+    def edit_shots(self, proj: Path, fn):
+        sp = proj / "shots.json"
+        d = json.loads(sp.read_text())
+        fn(d)
+        sp.write_text(json.dumps(d, indent=1))
+
+    def test_example_character_pack_passes(self):
+        p = run(self.QA, self.EX, "--json")
+        self.assertEqual(p.returncode, 0, p.stdout)
+        rep = json.loads(p.stdout)
+        self.assertTrue(rep["checks"]["character_lock"]["pass"])
+        self.assertEqual(rep["checks"]["expressions"]["found"], 16)
+
+    def test_example_pack_is_synthetic_and_hash_matches(self):
+        import hashlib
+        pack = self.EX / "example_character_pack.json"
+        declared = json.loads((self.EX / "shots.json").read_text())["character_lock"]["character_pack_sha256"]
+        self.assertEqual(hashlib.sha256(pack.read_bytes()).hexdigest(), declared)
+        self.assertFalse(any(f.suffix.lower() in (".png", ".jpg", ".mp4") for f in pack.parent.rglob("*")))
+
+    def test_projects_without_lock_are_unaffected(self):
+        p = run(self.QA, ROOT / "playbooks/01-creative-film/templates/example_project", "--json")
+        self.assertEqual(p.returncode, 0)
+        self.assertNotIn("character_lock", json.loads(p.stdout)["checks"])
+
+    def test_hash_mismatch_fails_closed(self):
+        proj = self.project()
+        with open(proj / "example_character_pack.json", "a") as f:
+            f.write(" ")
+        p = run(self.QA, proj, "--json")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("SHA-256 mismatch", p.stdout)
+
+    def test_bad_hash_format_fails_closed(self):
+        proj = self.project()
+        self.edit_shots(proj, lambda d: d["character_lock"].update(character_pack_sha256="abc123"))
+        p = run(self.QA, proj, "--json")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("64 lowercase hex", p.stdout)
+
+    def test_invalid_expression_id_fails_closed(self):
+        proj = self.project()
+        self.edit_shots(proj, lambda d: d["shots"][4].update(expression_id="anchor_a:furious"))
+        p = run(self.QA, proj, "--json")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("unknown expression_id", p.stdout)
+
+    def test_missing_expression_id_fails_closed(self):
+        proj = self.project()
+        self.edit_shots(proj, lambda d: d["shots"][2].pop("expression_id"))
+        p = run(self.QA, proj, "--json")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("missing expression_id", p.stdout)
+
+    def test_missing_pack_manifest_fails_closed(self):
+        proj = self.project()
+        (proj / "example_character_pack.json").unlink()
+        self.assertEqual(run(self.QA, proj).returncode, 1)
+
+    def test_require_character_lock_flag(self):
+        self.assertEqual(run(self.QA, ROOT / "playbooks/01-creative-film/templates/example_project",
+                             "--require-character-lock").returncode, 1)
+
+    def test_harness_reports_character_lock_failure(self):
+        proj = self.project()
+        self.edit_shots(proj, lambda d: d["shots"][0].update(expression_id="nope"))
+        p = run(RUN, "01-creative-film", "--project", proj, "--dry-run", "--receipt-out", self.tmp / "r.json")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("character_lock", p.stdout)
+
 if __name__ == "__main__":
     unittest.main()

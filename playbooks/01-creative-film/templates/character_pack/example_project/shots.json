@@ -1,0 +1,182 @@
+{
+ "R": {
+  "b": "refs/ref_protagonist.png",
+  "c": "refs/ref_claudia.png",
+  "s": "refs/ref_sven.png",
+  "t": "refs/ref_tungsten_scales.png",
+  "T": "refs/env_tokyo_rain.png",
+  "A": "refs/env_austin_2049.png",
+  "D": "refs/env_skyline_dawn.png"
+ },
+ "shots": [
+  {
+   "id": "v2_sh01",
+   "refs": [
+    "T"
+   ],
+   "still": "High-altitude aerial looking down into the colossal dark neo-future Tokyo megastructure canyon at 3 a.m., rain streaking past the camera, layered bridges and light trails far below, immense scale.",
+   "motion": "Sweeping FPV drone dive forward and down into the canyon, banking smoothly between towers and under skybridges, rain streaking past the lens, traffic light trails flowing below, strong parallax.",
+   "expression_id": "anchor_a:calm"
+  },
+  {
+   "id": "v2_sh02",
+   "refs": [
+    "A"
+   ],
+   "still": "Low-altitude aerial just above rain-rippled Lady Bird Lake looking toward the futuristic Austin skyline, the Frost Bank Tower's faceted pointed crown glowing through storm mist, arched bridge ahead.",
+   "motion": "Fast smooth low drone flight skimming the rippling water toward the bridge and skyline, rising as it passes over the arches, rain and spray parallax, clouds rolling, lightning flicker.",
+   "expression_id": "anchor_b:alert"
+  },
+  {
+   "id": "v2_sh03",
+   "refs": [
+    "b",
+    "T"
+   ],
+   "still": "The Builder (the man on the protagonist reference sheet: early thirties, short dark brown hair, short full beard, grey-green eyes, broad shoulders, dark matte utility coat over black henley) stands at the rail of a rain-drenched glass skybridge high above neon Tokyo traffic, seen three-quarter from behind with his face in profile, rain beading on his coat.",
+   "motion": "Buttery orbital Steadicam move around him from behind to three-quarter front while traffic streams far below, coat fabric stirring in the wind, rain falling in slow motion.",
+   "expression_id": "anchor_a:focused"
+  },
+  {
+   "id": "v2_sh04",
+   "refs": [
+    "b",
+    "T"
+   ],
+   "still": "Theatrical extreme close-up of the face of The Builder (the man on the protagonist reference sheet: early thirties, short dark brown hair, short full beard, grey-green eyes, broad shoulders, dark matte utility coat over black henley) in pouring rain, cool cyan city light on one cheek, deep obsidian shadow on the other, warm tungsten glint in his eyes, droplets on skin and beard, intense focus.",
+   "motion": "Slow cinematic push-in, slow-motion raindrops running down his face and beading in his beard, he blinks and lifts his eyes to camera, breath fogging, bokeh city lights drifting.",
+   "expression_id": "anchor_c:watchful"
+  },
+  {
+   "id": "v2_sh05",
+   "refs": [
+    "b",
+    "T"
+   ],
+   "still": "A wide future Shibuya-style crosswalk at night in heavy rain: a crowd of faceless dark-coated people with umbrellas rushes away from camera in motion blur, while The Builder (the man on the protagonist reference sheet: early thirties, short dark brown hair, short full beard, grey-green eyes, broad shoulders, dark matte utility coat over black henley) stands immovable in the centre facing the camera, sharp and clear.",
+   "motion": "The crowd surges past in streaking motion all moving the opposite way, umbrellas brushing by, while the man stays perfectly still and the camera dollies steadily toward him, wet reflections rippling.",
+   "expression_id": "anchor_a:calm"
+  },
+  {
+   "id": "v2_sh06",
+   "refs": [
+    "b",
+    "T"
+   ],
+   "still": "Blackout: a rainy skyscraper rooftop as the whole city grid goes dark, the lone silhouette of The Builder (the man on the protagonist reference sheet: early thirties, short dark brown hair, short full beard, grey-green eyes, broad shoulders, dark matte utility coat over black henley) standing in storm rain, only faint cold sky light and a few dying windows.",
+   "motion": "Crane pull-back and rise from the lone silhouette while district after district of the city flickers and goes black, wind-driven rain sheets, a lightning flash outlines him.",
+   "expression_id": "anchor_b:alert"
+  },
+  {
+   "id": "v2_sh07",
+   "refs": [
+    "b",
+    "A"
+   ],
+   "still": "Ignition macro: the rain-slicked fist of the Builder opening to reveal a blinding small 2700K tungsten filament core burning in his palm, falling raindrops turning into golden sparks and steam, dark coat cuff, blurred city behind.",
+   "motion": "Macro slow motion: the fingers uncurl, the filament core ignites and swells bright, raindrops hit it and burst into steam and golden sparks, camera arcs gently around the hand.",
+   "expression_id": "anchor_a:focused"
+  },
+  {
+   "id": "v2_sh08",
+   "refs": [
+    "b",
+    "T"
+   ],
+   "still": "Low-angle hero shot of The Builder (the man on the protagonist reference sheet: early thirties, short dark brown hair, short full beard, grey-green eyes, broad shoulders, dark matte utility coat over black henley) striding toward camera down a rain-flooded neo-Tokyo boulevard, warm golden tungsten light rippling outward across the wet asphalt from his steps, coat moving.",
+   "motion": "Low tracking Steadicam retreating as he strides forward powerfully, water splashing in slow motion, rings of golden light pulsing outward across the flooded street with each step.",
+   "expression_id": "anchor_c:watchful"
+  },
+  {
+   "id": "v2_sh09",
+   "refs": [
+    "c",
+    "b",
+    "T"
+   ],
+   "still": "Claudia (the woman on her reference sheet: black blunt jaw-length bob with heavy bangs, one clay-orange streak, eight-pointed clay star hair clip, pale freckled skin, blue-grey eyes, dark slate work coat, cream sweater) steps into frame beside The Builder (the man on the protagonist reference sheet: early thirties, short dark brown hair, short full beard, grey-green eyes, broad shoulders, dark matte utility coat over black henley) on the rain-lit city street, luminous cyan-and-gold reflections on their faces, warm resolute teammates and equals, medium two-shot.",
+   "motion": "She walks into frame and stops beside him, they exchange a look and a slight nod, camera slides in a smooth parallax arc, rain glowing cyan and gold.",
+   "expression_id": "anchor_a:calm"
+  },
+  {
+   "id": "v2_sh10",
+   "refs": [
+    "b",
+    "c",
+    "T"
+   ],
+   "still": "Cinematic full two-shot of The Builder (the man on the protagonist reference sheet: early thirties, short dark brown hair, short full beard, grey-green eyes, broad shoulders, dark matte utility coat over black henley) and Claudia (the woman on her reference sheet: black blunt jaw-length bob with heavy bangs, one clay-orange streak, eight-pointed clay star hair clip, pale freckled skin, blue-grey eyes, dark slate work coat, cream sweater) walking shoulder-to-shoulder toward camera through rain and volumetric neon mist, a blurred crowd streaming the other way around them.",
+   "motion": "Continuous Steadicam tracking backward in front of the pair as they walk in step, the crowd flows past in the opposite direction, mist and neon parallax, coats swaying.",
+   "expression_id": "anchor_b:alert"
+  },
+  {
+   "id": "v2_sh11",
+   "refs": [
+    "s",
+    "A"
+   ],
+   "still": "Sven (the man on his reference sheet: late thirties, tall and solid, swept-back sandy blond hair, blond-grey beard, olive wool overshirt, brown leather apron) stands unshakeable in a rain-lashed industrial steel doorway overlooking the storm-lit futuristic Austin skyline with the Frost Bank Tower, a heavy long-handled sledgehammer resting on his shoulder, a small folded child's crayon drawing on white paper (bright scribbled sun, house and stick figures) clearly visible poking out of his apron chest pocket, warm tungsten rim light.",
+   "motion": "Slow powerful dolly-in from low angle, wind and rain lash the doorway, his apron and shirt ripple, he shifts the sledgehammer on his shoulder and sets his jaw, the crayon drawing stays tucked in the pocket, lightning over the skyline.",
+   "expression_id": "anchor_a:focused"
+  },
+  {
+   "id": "v2_sh12",
+   "refs": [
+    "s",
+    "A"
+   ],
+   "still": "Intense theatrical close-up of Sven (the man on his reference sheet: late thirties, tall and solid, swept-back sandy blond hair, blond-grey beard, olive wool overshirt, brown leather apron) holding the line in driving rain, warm tungsten rim light along his jaw, the hammer handle at the edge of frame, fierce calm protective eyes.",
+   "motion": "Slow orbiting push-in on his face, driving rain in slow motion, water running off his brow, his eyes narrow then steady, warm light sweeping across his jaw.",
+   "expression_id": "anchor_c:watchful"
+  },
+  {
+   "id": "v2_sh13",
+   "refs": [
+    "t",
+    "b"
+   ],
+   "still": "Macro forge detail: interlocking matte dark gunmetal hexagonal tungsten scales (match the material reference) along a forearm and shoulder, heavy raindrops hitting them, white-gold glow and steam at the micro-beveled seams only. Never chrome.",
+   "motion": "Macro tracking along the forearm to the shoulder, scales click and interlock into place one row after another, raindrops strike in slow motion and flash into steam at the glowing white-gold seams.",
+   "expression_id": "anchor_a:calm"
+  },
+  {
+   "id": "v2_sh14",
+   "refs": [
+    "b",
+    "t",
+    "A"
+   ],
+   "still": "The Builder (the man on the protagonist reference sheet: early thirties, short dark brown hair, short full beard, grey-green eyes, broad shoulders, dark matte utility coat over black henley) now armoured in matte gunmetal interlocking tungsten scales over shoulders, chest and forearms with gold light in the seams, rising heroically on a soaring futuristic spire above the Austin and Tokyo skyline as lightning and warm golden energy split the storm clouds. Face clearly visible.",
+   "motion": "Sweeping spiral drone orbit rising around him on the spire, lightning forks and golden energy tears the clouds open, seams pulse with light, rain whips past, epic scale.",
+   "expression_id": "anchor_b:alert"
+  },
+  {
+   "id": "v2_sh15",
+   "refs": [
+    "b",
+    "c",
+    "s",
+    "D"
+   ],
+   "still": "Hero three-shot on the rain-slicked rooftop: The Builder (the man on the protagonist reference sheet: early thirties, short dark brown hair, short full beard, grey-green eyes, broad shoulders, dark matte utility coat over black henley) in the centre wearing subtle gunmetal tungsten scales on shoulders, Claudia (the woman on her reference sheet: black blunt jaw-length bob with heavy bangs, one clay-orange streak, eight-pointed clay star hair clip, pale freckled skin, blue-grey eyes, dark slate work coat, cream sweater) at his side, Sven (the man on his reference sheet: late thirties, tall and solid, swept-back sandy blond hair, blond-grey beard, olive wool overshirt, brown leather apron) on the other side holding the sledgehammer with the crayon drawing in his apron pocket, standing side by side as golden dawn breaks across their faces.",
+   "motion": "Slow majestic push-in and slight arc as golden dawn light sweeps across their three faces, hair and coats moving in the breeze, last raindrops glittering, they lift their eyes to the sunrise together.",
+   "expression_id": "anchor_a:focused"
+  },
+  {
+   "id": "v2_sh16",
+   "refs": [
+    "D",
+    "b",
+    "c",
+    "s"
+   ],
+   "still": "Wide shot from behind three small figures (the Builder in dark coat, Claudia with black bob, Sven with hammer) standing on the rooftop edge overlooking the prosperous sunlit neo-future Austin and Tokyo skyline at dawn with the Frost Bank Tower, rain clearing into radiant gold light.",
+   "motion": "Grand sweeping crane pull-back and rise, the three figures shrinking as the sunlit city opens out, clouds parting, god rays sweeping across towers, flying vehicles and river glinting.",
+   "expression_id": "anchor_c:watchful"
+  }
+ ],
+ "character_lock": {
+  "character_pack_sha256": "f61d28cdeff289cf0cad439d800e844d2276a2f67bbd58e2132098a338a223ff",
+  "character_pack_manifest": "example_character_pack.json"
+ }
+}

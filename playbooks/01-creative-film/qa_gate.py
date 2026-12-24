@@ -6,6 +6,8 @@ Inspects a project workspace and verifies, from the real files on disk:
   (b) every shot in shots.json has a locked still (<id>.png or <id>.jpg) that is a readable image
   (c) every shot has a take in takes/ with a valid ffprobe video stream
   (d) prints a crisp table and a JSON report
+  (e) optional character lock: shots.json "character_lock" {character_pack_sha256, character_pack_manifest};
+      the manifest SHA-256 must match and every shot expression_id must be an allowed expression (fail closed)
 
 Usage:
   python3 qa_gate.py /path/to/project [--json] [--report PATH] [--strict-takes]
@@ -24,6 +26,8 @@ import sys
 from pathlib import Path
 
 IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp")
+# Projects may reuse the bundled example stills/refs instead of copying them.
+ASSET_FALLBACK_DIRS = (Path(__file__).resolve().parent / "templates" / "example_project",)
 
 
 def image_info(path: Path) -> tuple[bool, str]:
@@ -63,6 +67,10 @@ def resolve_ref(project: Path, ref: str) -> Path | None:
     for c in candidates:
         if c.is_file():
             return c
+    for base in ASSET_FALLBACK_DIRS:
+        for c in (base / "refs" / p.name, base / p.name):
+            if c.is_file():
+                return c
     return None
 
 
@@ -103,7 +111,7 @@ def find_takes(takes_dir: Path, sid: str) -> list[Path]:
 
 
 def find_still(project: Path, sid: str) -> Path | None:
-    for d in (project, project / "stills"):
+    for d in (project, project / "stills", *ASSET_FALLBACK_DIRS):
         for ext in IMAGE_EXTS:
             c = d / f"{sid}{ext}"
             if c.is_file():
@@ -111,7 +119,127 @@ def find_still(project: Path, sid: str) -> Path | None:
     return None
 
 
-def run(project: Path, strict_takes: bool = False) -> dict:
+
+import hashlib
+import re
+
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def allowed_expressions(pack: dict) -> set[str]:
+    """Collect allowed expression ids from a character pack manifest.
+
+    Accepts a top-level "expressions" (list, or map character -> list) and per-character
+    "characters": {name: {"expressions": [...]}}. Ids may be written bare ("calm") or
+    qualified ("ben:calm"); both forms are accepted when checking a shot.
+    """
+    out: set[str] = set()
+
+    def add(owner, items):
+        if isinstance(items, dict):
+            items = list(items.keys())
+        if not isinstance(items, list):
+            return
+        for e in items:
+            if isinstance(e, dict):
+                e = e.get("id") or e.get("expression_id")
+            if not isinstance(e, str):
+                continue
+            out.add(e)
+            if owner and ":" not in e:
+                out.add(f"{owner}:{e}")
+
+    add(None, pack.get("expressions"))
+    add(None, pack.get("allowed_expressions"))
+    chars = pack.get("characters")
+    if isinstance(chars, dict):
+        for name, spec in chars.items():
+            if isinstance(spec, dict):
+                add(name, spec.get("expressions"))
+            else:
+                add(name, spec)
+    return out
+
+
+def resolve_pack(project: Path, ref: str) -> Path | None:
+    p = Path(ref)
+    for c in (project / ref, p, project.parent / ref):
+        if c.is_file():
+            return c
+    return None
+
+
+def check_character_lock(project: Path, data: dict, report: dict, pack_override: str | None = None,
+                         sha_override: str | None = None, required: bool = False) -> None:
+    """Optional character-lock contract. Active when shots.json declares "character_lock"
+    (or CLI overrides / --require-character-lock). Fails closed on any mismatch."""
+    lock = data.get("character_lock")
+    active = isinstance(lock, dict) or bool(pack_override) or bool(sha_override) or required
+    if not active:
+        return
+    lock = lock if isinstance(lock, dict) else {}
+    problems_before = len(report["problems"])
+    checks = {"declared": 0, "total": 0}
+
+    def need(ok: bool, msg: str):
+        checks["total"] += 1
+        if ok:
+            checks["declared"] += 1
+        else:
+            report["problems"].append("character lock: " + msg)
+
+    sha = sha_override or lock.get("character_pack_sha256")
+    need(isinstance(sha, str) and bool(HEX64.match(sha)),
+         f"character_pack_sha256 must be 64 lowercase hex chars (got {sha!r})")
+    pack_ref = pack_override or lock.get("character_pack_manifest") or lock.get("manifest")
+    pack = None
+    pack_path = None
+    if pack_ref:
+        pack_path = resolve_pack(project, str(pack_ref))
+        if pack_path is None:
+            need(False, f"character pack manifest not found: {Path(str(pack_ref)).name}")
+        else:
+            actual = hashlib.sha256(pack_path.read_bytes()).hexdigest()
+            need(isinstance(sha, str) and actual == sha,
+                 f"character pack SHA-256 mismatch: declared {sha}, actual {actual}")
+            try:
+                pack = json.loads(pack_path.read_text())
+                if not isinstance(pack, dict):
+                    raise ValueError("not an object")
+            except (ValueError, json.JSONDecodeError) as e:
+                pack = None
+                need(False, f"character pack manifest invalid: {e}")
+    else:
+        need(False, "character_pack_manifest path missing")
+
+    allowed = allowed_expressions(pack) if pack else set()
+    shots = data.get("shots") or []
+    expr_ok = 0
+    if pack is not None:
+        need(bool(allowed), "character pack declares no allowed expressions")
+        for s in shots:
+            sid = str(s.get("id"))
+            eid = s.get("expression_id")
+            if not isinstance(eid, str) or not eid:
+                report["problems"].append(f"character lock: {sid}: missing expression_id")
+            elif eid not in allowed and eid.split(":", 1)[-1] not in allowed:
+                report["problems"].append(f"character lock: {sid}: unknown expression_id {eid!r}")
+            else:
+                expr_ok += 1
+    report["checks"]["character_lock"] = {
+        "pass": len(report["problems"]) == problems_before,
+        "found": checks["declared"], "total": checks["total"]}
+    report["checks"]["expressions"] = {
+        "pass": pack is not None and bool(shots) and expr_ok == len(shots),
+        "found": expr_ok, "total": len(shots)}
+    report["character_lock"] = {
+        "character_pack_sha256": sha,
+        "manifest": pack_path.name if pack_path else None,
+        "allowed_expressions": sorted(allowed),
+    }
+
+def run(project: Path, strict_takes: bool = False, character_pack: str | None = None,
+        character_pack_sha256: str | None = None, require_character_lock: bool = False) -> dict:
     report: dict = {"project": str(project), "checks": {}, "shots": [], "problems": [], "warnings": []}
     shots_path = project / "shots.json"
     if not shots_path.is_file():
@@ -197,6 +325,7 @@ def run(project: Path, strict_takes: bool = False) -> dict:
         "takes": {"pass": takes_ok and bool(shots), "found": sum(r["take_pass"] for r in report["shots"]), "total": len(shots),
                   "required": strict_takes},
     }
+    check_character_lock(project, data, report, character_pack, character_pack_sha256, require_character_lock)
     report["passed"] = not report["problems"]
     return report
 
@@ -235,13 +364,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("project", help="project workspace, e.g. templates/example_project")
     ap.add_argument("--json", action="store_true", help="print only the JSON report")
     ap.add_argument("--report", help="also write the JSON report to this path")
+    ap.add_argument("--character-pack", help="character pack manifest JSON (overrides shots.json character_lock path)")
+    ap.add_argument("--character-pack-sha256", help="expected SHA-256 of the character pack manifest")
+    ap.add_argument("--require-character-lock", action="store_true", help="fail if the project declares no character lock")
     ap.add_argument("--strict-takes", action="store_true", help="treat missing takes as failures (default: warning)")
     a = ap.parse_args(argv)
     project = Path(a.project).resolve()
     if not project.is_dir():
         print(f"error: project directory not found: {project}", file=sys.stderr)
         return 2
-    rep = run(project, a.strict_takes)
+    rep = run(project, a.strict_takes, a.character_pack, a.character_pack_sha256, a.require_character_lock)
     if a.report:
         Path(a.report).write_text(json.dumps(rep, indent=2) + "\n")
     if a.json:

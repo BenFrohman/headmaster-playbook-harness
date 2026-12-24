@@ -1,5 +1,7 @@
 # Headmaster Playbook & Harness Conveyor Belt
 
+Repository: [BenFrohman/headmaster-playbook-harness](https://github.com/BenFrohman/headmaster-playbook-harness) (MIT).
+
 One shared core, one four-file contract per playbook, one thin harness, one release packager.
 Any bot can pick up any playbook cold and run it the same way: dry-run first, **$0.00 per run by default**.
 
@@ -58,6 +60,8 @@ marked formally verified.
 ## 30-second offline quickstart
 
 ```bash
+git clone https://github.com/BenFrohman/headmaster-playbook-harness
+cd headmaster-playbook-harness
 bash examples/dry_run.sh
 ```
 
@@ -84,6 +88,39 @@ python3 release/package_kit.py --all
 python3 release/package_kit.py --verify-receipt release/kits/01-creative-film-kit.receipt.json
 ```
 
+## Character-pack SHA-256 QA lock (01-creative-film)
+
+`playbooks/01-creative-film/qa_gate.py` supports an optional character-lock contract so a locked cast keeps the
+same identity sheets and expressions across builds. A project opts in by adding a `character_lock` block to its
+`shots.json` and an `expression_id` to every shot:
+
+```json
+"character_lock": {
+  "character_pack_sha256": "<64 lowercase hex chars: SHA-256 of the character pack manifest file>",
+  "character_pack_manifest": "example_character_pack.json"
+}
+```
+
+When the lock is active, the QA gate fails closed (exit `1`) if:
+
+- `character_pack_sha256` is missing or not 64 lowercase hex characters;
+- the character pack manifest is missing, or its SHA-256 does not equal `character_pack_sha256`;
+- the pack declares no allowed expressions (top-level `expressions`, or `characters.<name>.expressions`);
+- any shot has no `expression_id`, or an `expression_id` that is not an allowed expression (bare `calm` or qualified `anchor_a:calm`).
+
+`--character-pack PATH` and `--character-pack-sha256 HEX` override the paths in `shots.json`, and
+`--require-character-lock` fails a project that declares no lock. Projects without a lock behave as before.
+Because the harness runs this QA gate, a failed lock also fails `run_playbook.py` for that project.
+
+```bash
+python3 playbooks/01-creative-film/qa_gate.py playbooks/01-creative-film/templates/character_pack/example_project
+```
+
+The bundled example pack is synthetic: it contains sheet hashes of placeholder strings and expression lists,
+with no images or personal likeness photos. The example project reuses the bundled example stills and reference
+sheets. agenTi's v4 "The Baton" pack manifest uses `sheets` and `source_anchors` hash maps and does not yet list
+expressions, so add an `expressions` list (or per-character `expressions`) before locking `expression_id`s against it.
+
 ## Add a new playbook in one command
 
 ```bash
@@ -98,7 +135,7 @@ python3 release/package_kit.py 09-my-playbook
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
-Unit tests (`PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v`): 42 tests, 42 passed, 0 failed, 0 skipped, verified on Python 3.9, 3.12 and 3.13.
+Unit tests (`PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v`): 52 tests, 52 passed, 0 failed, 0 skipped, verified on Python 3.9, 3.12 and 3.13.
 
 ## Safety defaults
 

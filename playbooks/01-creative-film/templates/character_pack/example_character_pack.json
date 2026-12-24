@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "pack": "synthetic-example-character-pack",
+  "note": "Synthetic example for the character_pack_sha256 QA lock. Contains no images; sheet hashes are SHA-256 of placeholder strings.",
+  "sheets": {
+    "char_anchor_a.png": "90eaf272d3cd4b11c65b3ca080601bfa3c0ae0e6f1a54aa5c2ac716a8bac820f",
+    "char_anchor_b.png": "88a896524c731783f87375d8909021333f8f258d5e0433aff77ef433f3901ad5",
+    "char_anchor_c.png": "bb949d0ec6783243a910aaa2b8094eba02c2daf8d0da5f63f2578bb9eda94e18"
+  },
+  "characters": {
+    "anchor_a": {
+      "sheet": "char_anchor_a.png",
+      "expressions": [
+        "calm",
+        "focused",
+        "smile"
+      ]
+    },
+    "anchor_b": {
+      "sheet": "char_anchor_b.png",
+      "expressions": [
+        "calm",
+        "alert",
+        "warm"
+      ]
+    },
+    "anchor_c": {
+      "sheet": "char_anchor_c.png",
+      "expressions": [
+        "watchful",
+        "neutral"
+      ]
+    }
+  }
+}
