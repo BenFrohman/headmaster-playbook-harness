@@ -1,0 +1,17 @@
+{
+  "playbook": "03-prototype-to-shipped-repo",
+  "brief": "Turn any local folder into a secret-scanned, CI-green, MIT-licensed GitHub release in one repeatable pass.",
+  "inputs": [
+    "https://github.com/BenFrohman/prototype-to-shipped-repo"
+  ],
+  "success_checks": [
+    "Pre-ship audit reports CLEAN before any push",
+    "No secrets or local paths in the tree"
+  ],
+  "upstream": {
+    "repo": "https://github.com/BenFrohman/prototype-to-shipped-repo",
+    "cli": "scripts/preship_audit.py",
+    "tests": "20/20 tests passing (upstream README)",
+    "local_run_cost_usd": 0.0
+  }
+}

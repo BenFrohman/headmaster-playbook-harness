@@ -1,0 +1,7 @@
+release/kits/
+release/receipts/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*

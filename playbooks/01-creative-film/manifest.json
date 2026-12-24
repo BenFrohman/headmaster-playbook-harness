@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "slug": "01-creative-film",
+  "name": "agenTi Locked 7-Stage Creative Film Pipeline",
+  "version": "1.0.0",
+  "inherits": [
+    "00-core/relational-invariants.md",
+    "00-core/stage-locks.md",
+    "00-core/spend-gates.md"
+  ],
+  "skill": "SKILL.md",
+  "qa_gate": "qa_gate.py",
+  "inputs": {
+    "project_layout": {
+      "shots": "shots.json",
+      "shots_schema": {
+        "R": "map of ref key -> reference sheet path",
+        "shots": "list of {id, refs, still, motion}"
+      },
+      "stills": "<id>.png in project root",
+      "takes": "takes/<id>.mp4 (optional takes/<id>_vN.mp4 re-shoots)",
+      "references": "paths listed in shots.json R (absolute, or relative to the project)"
+    },
+    "required_files": [
+      "shots.json"
+    ],
+    "example_project": "templates/example_project"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "name": "Story / Song Map",
+      "lock_artifact": "shots.json"
+    },
+    {
+      "n": 2,
+      "name": "Look",
+      "lock_artifact": "look block + environment sheets"
+    },
+    {
+      "n": 3,
+      "name": "Stills Board",
+      "lock_artifact": "<id>.png per shot"
+    },
+    {
+      "n": 4,
+      "name": "Takes",
+      "lock_artifact": "takes/<id>.mp4 per shot"
+    },
+    {
+      "n": 5,
+      "name": "Review Loops",
+      "lock_artifact": "QA report"
+    },
+    {
+      "n": 6,
+      "name": "Cut with Shot Numbers",
+      "lock_artifact": "numbered cut"
+    },
+    {
+      "n": 7,
+      "name": "Post + Delivery",
+      "lock_artifact": "master export + release kit"
+    }
+  ],
+  "routing": {
+    "default_model": "ltx-2.5",
+    "resolution": "1080p",
+    "models": {
+      "grok-imagine-keyframe": {
+        "provider": "built-in",
+        "use": "keyframe-pinned 2s action bursts, zero new keys",
+        "usd_per_second": 0,
+        "seconds": 5
+      },
+      "kling-4.0": {
+        "provider": "fal",
+        "endpoint": "kling/v4/image-to-video",
+        "use": "multi-keyframe continuous camera sweep",
+        "usd_per_second": {
+          "720p": 0.157,
+          "1080p": 0.235
+        },
+        "seconds": 5
+      },
+      "seedance-2.5": {
+        "provider": "fal",
+        "endpoint": "bytedance/seedance-2.5/image-to-video",
+        "use": "high-motion human / crowd",
+        "usd_per_second": {
+          "720p": 0.473,
+          "1080p": 1.164
+        },
+        "seconds": 5
+      },
+      "ltx-2.5": {
+        "provider": "fal",
+        "endpoint": "lightricks/ltx-2.5/image-to-video/fast",
+        "use": "audio + video scene (open weights via ComfyUI)",
+        "usd_per_second": {
+          "720p": 0.09,
+          "1080p": 0.13
+        },
+        "seconds": 6
+      },
+      "wan-2.2": {
+        "provider": "comfyui-local",
+        "use": "open-weight motion on a local/cloud GPU",
+        "usd_per_second": 0,
+        "seconds": 5
+      },
+      "minimax-h3": {
+        "provider": "comfyui-local",
+        "use": "lip-sync / sung performance",
+        "usd_per_second": 0,
+        "seconds": 6
+      }
+    },
+    "shot_routes": {
+      "kling-4.0": [
+        "SH-01",
+        "SH-02",
+        "SH-14",
+        "SH-16"
+      ],
+      "seedance-2.5": [
+        "SH-05",
+        "SH-08",
+        "SH-10",
+        "SH-11"
+      ]
+    },
+    "price_note": "Per-second list prices from provider pricing pages, checked Dec 24, 2026. Estimates only."
+  },
+  "test_small_cap": 4,
+  "test_small_stills_cap": 6,
+  "cost_ceiling_usd": 40,
+  "approval_threshold_usd": 5,
+  "secrets": [
+    "FAL_KEY",
+    "LTX_API_KEY"
+  ],
+  "templates": [
+    "templates/comfyui/agenti_ltx25_workflow.json",
+    "templates/comfyui/agenti_ltx25_flf2v_workflow.json",
+    "templates/comfyui/agenti_wan22_i2v_workflow.json",
+    "templates/comfyui/shot_prompts.json",
+    "templates/frontier_stack/render_frontier.py"
+  ]
+}

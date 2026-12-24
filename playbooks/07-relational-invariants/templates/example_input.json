@@ -1,0 +1,17 @@
+{
+  "playbook": "07-relational-invariants",
+  "brief": "Operational human-agent relational invariants and recursive self-reflection, checked by a deterministic invariant gate.",
+  "inputs": [
+    "https://github.com/BenFrohman/relational-invariants-playbook"
+  ],
+  "success_checks": [
+    "No sycophantic agreement without evidence",
+    "External or irreversible actions stop at a decision gate"
+  ],
+  "upstream": {
+    "repo": "https://github.com/BenFrohman/relational-invariants-playbook",
+    "cli": "scripts/invariant_gate.py",
+    "tests": "120/120 tests passing (upstream README)",
+    "local_run_cost_usd": 0.0
+  }
+}

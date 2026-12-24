@@ -1,0 +1,17 @@
+{
+  "playbook": "05-x-carousel-publisher",
+  "brief": "One-command 4-card native carousel plus link-in-reply drop, with lint and a phone approval queue. Posting happens only after the human approves.",
+  "inputs": [
+    "https://github.com/BenFrohman/x-carousel-publisher"
+  ],
+  "success_checks": [
+    "Lint passes (no outbound link in main post, within length limits)",
+    "Nothing posts without explicit approval"
+  ],
+  "upstream": {
+    "repo": "https://github.com/BenFrohman/x-carousel-publisher",
+    "cli": "scripts/x_drop.py",
+    "tests": "31/31 tests passing (upstream README)",
+    "local_run_cost_usd": 0.0
+  }
+}

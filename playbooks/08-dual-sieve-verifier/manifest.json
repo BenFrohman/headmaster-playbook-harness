@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "slug": "08-dual-sieve-verifier",
+  "name": "Dual-Sieve Verifier",
+  "version": "1.0.0",
+  "kind": "engineering",
+  "bot": "Dual-Sieve Verifier",
+  "inherits": [
+    "00-core/relational-invariants.md",
+    "00-core/stage-locks.md",
+    "00-core/spend-gates.md",
+    "00-core/mock-render-spec.md"
+  ],
+  "skill": "SKILL.md",
+  "qa_gate": "qa_gate.py",
+  "inputs": {
+    "example_project": "templates",
+    "required_files": [
+      "example_input.json"
+    ]
+  },
+  "stages": [
+    {
+      "n": 1,
+      "name": "Write the candidate case manifest",
+      "lock_artifact": "stage record"
+    },
+    {
+      "n": 2,
+      "name": "Sieve A: constructive witness checks",
+      "lock_artifact": "stage record"
+    },
+    {
+      "n": 3,
+      "name": "Sieve B: obstruction checks on the remainder",
+      "lock_artifact": "stage record"
+    },
+    {
+      "n": 4,
+      "name": "Formal-status gate",
+      "lock_artifact": "stage record"
+    },
+    {
+      "n": 5,
+      "name": "Classify and emit the SHA-256 receipt",
+      "lock_artifact": "stage record"
+    }
+  ],
+  "routing": {
+    "default_model": "local-stdlib",
+    "models": {
+      "local-stdlib": {
+        "provider": "stdlib",
+        "use": "local standard-library Python run",
+        "usd_per_second": 0,
+        "seconds": 0
+      }
+    }
+  },
+  "test_small_cap": 4,
+  "cost_ceiling_usd": 0.0,
+  "estimated_run_cost_usd": 0.0,
+  "default_max_cost_usd": 0.0,
+  "secrets": [],
+  "templates": [
+    "templates/example_input.json"
+  ],
+  "gbs_label": "GBS Playbook 09",
+  "repo": "https://github.com/BenFrohman/dual-sieve-verifier",
+  "upstream_cli": "scripts/dual_sieve_gate.py",
+  "upstream_tests": "99/99 tests passing (upstream README)",
+  "license": "MIT",
+  "summary": "Classify a candidate claim or class as verified, falsified, or still open with Sieve A constructive witnesses, Sieve B obstruction checks on the irreducible remainder, and a formal-status gate.",
+  "honesty_lock": "HodgeDualSieve.lean is a placeholder skeleton (ResidualClass := Unit, True placeholders) with no Semantics.lean lock: formal status SCAFFOLD_ONLY. The gate never emits VERIFIED_FORMAL for cases that cite it."
+}

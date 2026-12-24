@@ -1,0 +1,17 @@
+{
+  "playbook": "06-x-draft-queue",
+  "brief": "Daily research-and-draft routine for X: ranks public posts on your topics, lints each draft for voice and guardrails, and hands passing drafts to the approval pop-up.",
+  "inputs": [
+    "https://github.com/BenFrohman/x-draft-queue"
+  ],
+  "success_checks": [
+    "Every draft passes the voice and guardrail lint",
+    "Nothing posts without explicit approval"
+  ],
+  "upstream": {
+    "repo": "https://github.com/BenFrohman/x-draft-queue",
+    "cli": "scripts/x_draft_queue.py",
+    "tests": "45/45 tests passing (upstream README)",
+    "local_run_cost_usd": 0.0
+  }
+}

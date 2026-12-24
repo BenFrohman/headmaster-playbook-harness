@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install ffprobe
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Unit tests
+        run: PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
+      - name: Offline conveyor dry run
+        run: bash examples/dry_run.sh
+      - name: Conveyor dry run of every playbook
+        run: |
+          python harness/run_playbook.py --list
+          python harness/run_playbook.py --all --dry-run
+          python harness/run_playbook.py 01-creative-film --dry-run
+          python release/package_kit.py 01-creative-film --dry-run
+      - name: Hygiene check (secrets, local paths, retired persona) across tree and history
+        run: |
+          set -euo pipefail
+          WS="/$(printf 'work%s' 'space')"
+          HM="/$(printf 'ho%s' 'me')/"
+          OLD="$(printf 'Ki%s' 'ra')"
+          SECRETS='xai-[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}'
+          fail=0
+          for pat in "$WS" "$HM" "$SECRETS"; do
+            if grep -rInE --exclude-dir=.git --exclude-dir=kits --exclude-dir=receipts --exclude='*.png' --exclude='*.zip' -e "$pat" .; then
+              echo "hygiene: found $pat in working tree"; fail=1
+            fi
+            if git grep -InE -e "$pat" $(git rev-list --all) -- .; then
+              echo "hygiene: found $pat in git history"; fail=1
+            fi
+          done
+          if grep -rIniw --exclude-dir=.git --exclude-dir=kits --exclude-dir=receipts --exclude='*.png' --exclude='*.zip' -e "$OLD" .; then
+            echo "hygiene: retired persona name in working tree"; fail=1
+          fi
+          if git grep -Iniw -e "$OLD" $(git rev-list --all) -- .; then
+            echo "hygiene: retired persona name in git history"; fail=1
+          fi
+          if find . -path ./.git -prune -o -name '.env*' -print | grep .; then
+            echo "hygiene: env file present"; fail=1
+          fi
+          exit $fail

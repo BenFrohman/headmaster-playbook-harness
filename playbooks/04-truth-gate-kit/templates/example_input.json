@@ -1,0 +1,17 @@
+{
+  "playbook": "04-truth-gate-kit",
+  "brief": "Force every README, benchmark and write-up to match live build and test proof before it ships; writes a SHA-256 stamped receipt and fails closed on drift.",
+  "inputs": [
+    "https://github.com/BenFrohman/truth-gate-kit"
+  ],
+  "success_checks": [
+    "Docs match live command output",
+    "Receipt verifies"
+  ],
+  "upstream": {
+    "repo": "https://github.com/BenFrohman/truth-gate-kit",
+    "cli": "scripts/truth_gate.py",
+    "tests": "25/25 tests passing (upstream README)",
+    "local_run_cost_usd": 0.0
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "slug": "02-token-budget-autopilot",
+  "name": "Token-Budget Autopilot",
+  "version": "1.0.0",
+  "kind": "engineering",
+  "bot": "Sven",
+  "inherits": [
+    "00-core/relational-invariants.md",
+    "00-core/stage-locks.md",
+    "00-core/spend-gates.md",
+    "00-core/mock-render-spec.md"
+  ],
+  "skill": "SKILL.md",
+  "qa_gate": "qa_gate.py",
+  "inputs": {
+    "example_project": "templates",
+    "required_files": [
+      "example_input.json"
+    ]
+  },
+  "stages": [
+    {
+      "n": 1,
+      "name": "Measure current token usage",
+      "lock_artifact": "stage record"
+    },
+    {
+      "n": 2,
+      "name": "Set the budget and compaction policy",
+      "lock_artifact": "stage record"
+    },
+    {
+      "n": 3,
+      "name": "Run a small pilot through tg-budget",
+      "lock_artifact": "stage record"
+    },
+    {
+      "n": 4,
+      "name": "Check the budget report",
+      "lock_artifact": "stage record"
+    },
+    {
+      "n": 5,
+      "name": "Deliver the report",
+      "lock_artifact": "stage record"
+    }
+  ],
+  "routing": {
+    "default_model": "local-stdlib",
+    "models": {
+      "local-stdlib": {
+        "provider": "stdlib",
+        "use": "local standard-library Python run",
+        "usd_per_second": 0,
+        "seconds": 0
+      }
+    }
+  },
+  "test_small_cap": 4,
+  "cost_ceiling_usd": 0.0,
+  "estimated_run_cost_usd": 0.0,
+  "default_max_cost_usd": 0.0,
+  "secrets": [],
+  "templates": [
+    "templates/example_input.json"
+  ],
+  "gbs_label": "GBS Playbook 01",
+  "repo": "https://github.com/BenFrohman/token-budget-autopilot",
+  "upstream_cli": "tg-budget",
+  "upstream_tests": "28/28 tests passing (upstream README)",
+  "license": "MIT",
+  "summary": "Drop-in Grok Bot skill plus the tg-budget wrapper around token-gatekeeper that tracks and compacts token spend."
+}

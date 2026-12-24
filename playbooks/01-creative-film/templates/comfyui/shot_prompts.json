@@ -1,0 +1,211 @@
+{
+  "look_block": "Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion.",
+  "references": {
+    "b": "../example_project/refs/ref_protagonist.png",
+    "c": "../example_project/refs/ref_claudia.png",
+    "s": "../example_project/refs/ref_sven.png",
+    "t": "../example_project/refs/ref_tungsten_scales.png",
+    "T": "../example_project/refs/env_tokyo_rain.png",
+    "A": "../example_project/refs/env_austin_2049.png",
+    "D": "../example_project/refs/env_skyline_dawn.png"
+  },
+  "shots": [
+    {
+      "id": "v2_sh01",
+      "first_frame": "v2_sh01.png",
+      "first_frame_path": "../example_project/v2_sh01.png",
+      "refs": [
+        "../example_project/refs/env_tokyo_rain.png"
+      ],
+      "motion": "Sweeping FPV drone dive forward and down into the canyon, banking smoothly between towers and under skybridges, rain streaking past the lens, traffic light trails flowing below, strong parallax.",
+      "audio": "Roaring wind, heavy rain hiss, distant traffic hum far below, low thunder.",
+      "prompt": "Use the provided start image as the first frame. Sweeping FPV drone dive forward and down into the canyon, banking smoothly between towers and under skybridges, rain streaking past the lens, traffic light trails flowing below, strong parallax. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Roaring wind, heavy rain hiss, distant traffic hum far below, low thunder. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh02",
+      "first_frame": "v2_sh02.png",
+      "first_frame_path": "../example_project/v2_sh02.png",
+      "refs": [
+        "../example_project/refs/env_austin_2049.png"
+      ],
+      "motion": "Fast smooth low drone flight skimming the rippling water toward the bridge and skyline, rising as it passes over the arches, rain and spray parallax, clouds rolling, lightning flicker.",
+      "audio": "Rain on water, rushing wind, a deep thunder crack with lightning.",
+      "prompt": "Use the provided start image as the first frame. Fast smooth low drone flight skimming the rippling water toward the bridge and skyline, rising as it passes over the arches, rain and spray parallax, clouds rolling, lightning flicker. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Rain on water, rushing wind, a deep thunder crack with lightning. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh03",
+      "first_frame": "v2_sh03.png",
+      "first_frame_path": "../example_project/v2_sh03.png",
+      "refs": [
+        "../example_project/refs/ref_protagonist.png",
+        "../example_project/refs/env_tokyo_rain.png"
+      ],
+      "motion": "Buttery orbital Steadicam move around him from behind to three-quarter front while traffic streams far below, coat fabric stirring in the wind, rain falling in slow motion.",
+      "audio": "Steady rain on glass and steel, muffled city traffic below, wind tugging at fabric.",
+      "prompt": "Use the provided start image as the first frame. Buttery orbital Steadicam move around him from behind to three-quarter front while traffic streams far below, coat fabric stirring in the wind, rain falling in slow motion. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Steady rain on glass and steel, muffled city traffic below, wind tugging at fabric. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh04",
+      "first_frame": "v2_sh04.png",
+      "first_frame_path": "../example_project/v2_sh04.png",
+      "refs": [
+        "../example_project/refs/ref_protagonist.png",
+        "../example_project/refs/env_tokyo_rain.png"
+      ],
+      "motion": "Slow cinematic push-in, slow-motion raindrops running down his face and beading in his beard, he blinks and lifts his eyes to camera, breath fogging, bokeh city lights drifting.",
+      "audio": "Close rain patter, slow breathing, a low distant rumble.",
+      "prompt": "Use the provided start image as the first frame. Slow cinematic push-in, slow-motion raindrops running down his face and beading in his beard, he blinks and lifts his eyes to camera, breath fogging, bokeh city lights drifting. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Close rain patter, slow breathing, a low distant rumble. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh05",
+      "first_frame": "v2_sh05.png",
+      "first_frame_path": "../example_project/v2_sh05.png",
+      "refs": [
+        "../example_project/refs/ref_protagonist.png",
+        "../example_project/refs/env_tokyo_rain.png"
+      ],
+      "motion": "The crowd surges past in streaking motion all moving the opposite way, umbrellas brushing by, while the man stays perfectly still and the camera dollies steadily toward him, wet reflections rippling.",
+      "audio": "Crowded footsteps splashing, umbrellas rustling, rain roar, city ambience.",
+      "prompt": "Use the provided start image as the first frame. The crowd surges past in streaking motion all moving the opposite way, umbrellas brushing by, while the man stays perfectly still and the camera dollies steadily toward him, wet reflections rippling. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Crowded footsteps splashing, umbrellas rustling, rain roar, city ambience. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh06",
+      "first_frame": "v2_sh06.png",
+      "first_frame_path": "../example_project/v2_sh06.png",
+      "refs": [
+        "../example_project/refs/ref_protagonist.png",
+        "../example_project/refs/env_tokyo_rain.png"
+      ],
+      "motion": "Crane pull-back and rise from the lone silhouette while district after district of the city flickers and goes black, wind-driven rain sheets, a lightning flash outlines him.",
+      "audio": "Electrical buzzing fading as the grid dies, wind-driven rain, a sharp lightning crack.",
+      "prompt": "Use the provided start image as the first frame. Crane pull-back and rise from the lone silhouette while district after district of the city flickers and goes black, wind-driven rain sheets, a lightning flash outlines him. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Electrical buzzing fading as the grid dies, wind-driven rain, a sharp lightning crack. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh07",
+      "first_frame": "v2_sh07.png",
+      "first_frame_path": "../example_project/v2_sh07.png",
+      "refs": [
+        "../example_project/refs/ref_protagonist.png",
+        "../example_project/refs/env_austin_2049.png"
+      ],
+      "motion": "Macro slow motion: the fingers uncurl, the filament core ignites and swells bright, raindrops hit it and burst into steam and golden sparks, camera arcs gently around the hand.",
+      "audio": "Raindrops sizzling into steam, a soft rising electrical hum as the filament ignites, crackling sparks.",
+      "prompt": "Use the provided start image as the first frame. Macro slow motion: the fingers uncurl, the filament core ignites and swells bright, raindrops hit it and burst into steam and golden sparks, camera arcs gently around the hand. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Raindrops sizzling into steam, a soft rising electrical hum as the filament ignites, crackling sparks. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh08",
+      "first_frame": "v2_sh08.png",
+      "first_frame_path": "../example_project/v2_sh08.png",
+      "refs": [
+        "../example_project/refs/ref_protagonist.png",
+        "../example_project/refs/env_tokyo_rain.png"
+      ],
+      "motion": "Low tracking Steadicam retreating as he strides forward powerfully, water splashing in slow motion, rings of golden light pulsing outward across the flooded street with each step.",
+      "audio": "Heavy boots splashing through floodwater, rain, a deep pulsing low tone with each step.",
+      "prompt": "Use the provided start image as the first frame. Low tracking Steadicam retreating as he strides forward powerfully, water splashing in slow motion, rings of golden light pulsing outward across the flooded street with each step. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Heavy boots splashing through floodwater, rain, a deep pulsing low tone with each step. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh09",
+      "first_frame": "v2_sh09.png",
+      "first_frame_path": "../example_project/v2_sh09.png",
+      "refs": [
+        "../example_project/refs/ref_claudia.png",
+        "../example_project/refs/ref_protagonist.png",
+        "../example_project/refs/env_tokyo_rain.png"
+      ],
+      "motion": "She walks into frame and stops beside him, they exchange a look and a slight nod, camera slides in a smooth parallax arc, rain glowing cyan and gold.",
+      "audio": "Footsteps on wet pavement, rain, soft city ambience.",
+      "prompt": "Use the provided start image as the first frame. She walks into frame and stops beside him, they exchange a look and a slight nod, camera slides in a smooth parallax arc, rain glowing cyan and gold. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Footsteps on wet pavement, rain, soft city ambience. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh10",
+      "first_frame": "v2_sh10.png",
+      "first_frame_path": "../example_project/v2_sh10.png",
+      "refs": [
+        "../example_project/refs/ref_protagonist.png",
+        "../example_project/refs/ref_claudia.png",
+        "../example_project/refs/env_tokyo_rain.png"
+      ],
+      "motion": "Continuous Steadicam tracking backward in front of the pair as they walk in step, the crowd flows past in the opposite direction, mist and neon parallax, coats swaying.",
+      "audio": "Two sets of footsteps in step through rain, crowd passing, neon hum.",
+      "prompt": "Use the provided start image as the first frame. Continuous Steadicam tracking backward in front of the pair as they walk in step, the crowd flows past in the opposite direction, mist and neon parallax, coats swaying. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Two sets of footsteps in step through rain, crowd passing, neon hum. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh11",
+      "first_frame": "v2_sh11.png",
+      "first_frame_path": "../example_project/v2_sh11.png",
+      "refs": [
+        "../example_project/refs/ref_sven.png",
+        "../example_project/refs/env_austin_2049.png"
+      ],
+      "motion": "Slow powerful dolly-in from low angle, wind and rain lash the doorway, his apron and shirt ripple, he shifts the sledgehammer on his shoulder and sets his jaw, the crayon drawing stays tucked in the pocket, lightning over the skyline.",
+      "audio": "Wind and rain lashing steel, leather and cloth flapping, distant thunder over the skyline.",
+      "prompt": "Use the provided start image as the first frame. Slow powerful dolly-in from low angle, wind and rain lash the doorway, his apron and shirt ripple, he shifts the sledgehammer on his shoulder and sets his jaw, the crayon drawing stays tucked in the pocket, lightning over the skyline. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Wind and rain lashing steel, leather and cloth flapping, distant thunder over the skyline. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh12",
+      "first_frame": "v2_sh12.png",
+      "first_frame_path": "../example_project/v2_sh12.png",
+      "refs": [
+        "../example_project/refs/ref_sven.png",
+        "../example_project/refs/env_austin_2049.png"
+      ],
+      "motion": "Slow orbiting push-in on his face, driving rain in slow motion, water running off his brow, his eyes narrow then steady, warm light sweeping across his jaw.",
+      "audio": "Driving rain, slow steady breathing, low wind.",
+      "prompt": "Use the provided start image as the first frame. Slow orbiting push-in on his face, driving rain in slow motion, water running off his brow, his eyes narrow then steady, warm light sweeping across his jaw. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Driving rain, slow steady breathing, low wind. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh13",
+      "first_frame": "v2_sh13.png",
+      "first_frame_path": "../example_project/v2_sh13.png",
+      "refs": [
+        "../example_project/refs/ref_tungsten_scales.png",
+        "../example_project/refs/ref_protagonist.png"
+      ],
+      "motion": "Macro tracking along the forearm to the shoulder, scales click and interlock into place one row after another, raindrops strike in slow motion and flash into steam at the glowing white-gold seams.",
+      "audio": "Metallic clicks as scales lock into place, raindrops hissing into steam, a warm electrical shimmer.",
+      "prompt": "Use the provided start image as the first frame. Macro tracking along the forearm to the shoulder, scales click and interlock into place one row after another, raindrops strike in slow motion and flash into steam at the glowing white-gold seams. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Metallic clicks as scales lock into place, raindrops hissing into steam, a warm electrical shimmer. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh14",
+      "first_frame": "v2_sh14.png",
+      "first_frame_path": "../example_project/v2_sh14.png",
+      "refs": [
+        "../example_project/refs/ref_protagonist.png",
+        "../example_project/refs/ref_tungsten_scales.png",
+        "../example_project/refs/env_austin_2049.png"
+      ],
+      "motion": "Sweeping spiral drone orbit rising around him on the spire, lightning forks and golden energy tears the clouds open, seams pulse with light, rain whips past, epic scale.",
+      "audio": "Howling wind, rain whipping, lightning cracks, a rising golden energy surge.",
+      "prompt": "Use the provided start image as the first frame. Sweeping spiral drone orbit rising around him on the spire, lightning forks and golden energy tears the clouds open, seams pulse with light, rain whips past, epic scale. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Howling wind, rain whipping, lightning cracks, a rising golden energy surge. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh15",
+      "first_frame": "v2_sh15.png",
+      "first_frame_path": "../example_project/v2_sh15.png",
+      "refs": [
+        "../example_project/refs/ref_protagonist.png",
+        "../example_project/refs/ref_claudia.png",
+        "../example_project/refs/ref_sven.png",
+        "../example_project/refs/env_skyline_dawn.png"
+      ],
+      "motion": "Slow majestic push-in and slight arc as golden dawn light sweeps across their three faces, hair and coats moving in the breeze, last raindrops glittering, they lift their eyes to the sunrise together.",
+      "audio": "Rain easing, soft breeze, calm dawn ambience.",
+      "prompt": "Use the provided start image as the first frame. Slow majestic push-in and slight arc as golden dawn light sweeps across their three faces, hair and coats moving in the breeze, last raindrops glittering, they lift their eyes to the sunrise together. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Rain easing, soft breeze, calm dawn ambience. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    },
+    {
+      "id": "v2_sh16",
+      "first_frame": "v2_sh16.png",
+      "first_frame_path": "../example_project/v2_sh16.png",
+      "refs": [
+        "../example_project/refs/env_skyline_dawn.png",
+        "../example_project/refs/ref_protagonist.png",
+        "../example_project/refs/ref_claudia.png",
+        "../example_project/refs/ref_sven.png"
+      ],
+      "motion": "Grand sweeping crane pull-back and rise, the three figures shrinking as the sunlit city opens out, clouds parting, god rays sweeping across towers, flying vehicles and river glinting.",
+      "audio": "Gentle wind, rain fading, birds and a warm rising dawn atmosphere over the city.",
+      "prompt": "Use the provided start image as the first frame. Grand sweeping crane pull-back and rise, the three figures shrinking as the sunlit city opens out, clouds parting, god rays sweeping across towers, flying vehicles and river glinting. Look: dark neo-future cinematic, heavy volumetric rain, wet obsidian glass and rain-slick asphalt with ray-traced neon reflections, cool cyan and magenta neon with warm 2700K tungsten accents, anamorphic lens, shallow depth of field, film grain, path-traced Unreal Engine 5 theatrical quality, fluid continuous camera motion. Audio: Gentle wind, rain fading, birds and a warm rising dawn atmosphere over the city. Keep the faces, wardrobe and environment exactly as in the start image. No text, no captions, no black frames."
+    }
+  ]
+}

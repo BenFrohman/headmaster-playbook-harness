@@ -1,0 +1,17 @@
+{
+  "playbook": "02-token-budget-autopilot",
+  "brief": "Drop-in Grok Bot skill plus the tg-budget wrapper around token-gatekeeper that tracks and compacts token spend.",
+  "inputs": [
+    "https://github.com/BenFrohman/token-budget-autopilot"
+  ],
+  "success_checks": [
+    "Token counts come from the tool, not estimates presented as measurements",
+    "Budget overruns are reported, not hidden"
+  ],
+  "upstream": {
+    "repo": "https://github.com/BenFrohman/token-budget-autopilot",
+    "cli": "tg-budget",
+    "tests": "28/28 tests passing (upstream README)",
+    "local_run_cost_usd": 0.0
+  }
+}

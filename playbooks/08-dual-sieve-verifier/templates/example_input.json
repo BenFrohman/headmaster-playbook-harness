@@ -1,0 +1,23 @@
+{
+  "playbook": "08-dual-sieve-verifier",
+  "brief": "Classify a candidate claim or class as verified, falsified, or still open with Sieve A constructive witnesses, Sieve B obstruction checks on the irreducible remainder, and a formal-status gate.",
+  "inputs": [
+    "https://github.com/BenFrohman/dual-sieve-verifier"
+  ],
+  "success_checks": [
+    "A witness alone is never reported as a formal proof",
+    "HodgeDualSieve.lean stays SCAFFOLD_ONLY until a kernel-checked build and semantics lock exist"
+  ],
+  "upstream": {
+    "repo": "https://github.com/BenFrohman/dual-sieve-verifier",
+    "cli": "scripts/dual_sieve_gate.py",
+    "tests": "99/99 tests passing (upstream README)",
+    "local_run_cost_usd": 0.0
+  },
+  "formal": {
+    "source": "BenFrohman/Hodge-Dual-Sieve",
+    "file": "HodgeDualSieve.lean",
+    "lean_status": "skeleton",
+    "formal_gate": "SCAFFOLD_ONLY"
+  }
+}
